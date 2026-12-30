@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f3">
+  <title>拍照答题 · 化妆品检查培训</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="quiz">
+    <header class="quiz-header">
+      <p class="site-name">化妆品检查培训</p>
+      <h1>拍照答题</h1>
+    </header>
+
+    <section id="result" aria-label="答案" aria-live="polite" aria-atomic="true" hidden>
+      <ul id="answers" class="answers" role="list"></ul>
+    </section>
+
+    <div class="photo-picker">
+      <input id="photo" type="file" accept="image/*" hidden>
+      <button id="choose-photo" class="upload" type="button" aria-describedby="photo-status">
+        <span class="upload-icon" aria-hidden="true"></span>
+        <span class="upload-label">选择图片</span>
+        <span class="upload-hint">选择后自动识别</span>
+      </button>
+      <p id="photo-status" class="status" role="status"></p>
+    </div>
+
+    <div class="utilities">
+      <button id="open-bank" type="button">导入 Word</button>
+      <button id="open-settings" type="button">AI 设置</button>
+    </div>
+  </main>
+
+  <dialog id="bank-dialog" aria-labelledby="bank-title">
+    <div class="dialog-header">
+      <h2 id="bank-title">导入 Word</h2>
+      <form method="dialog"><button class="close" type="submit" aria-label="关闭" autofocus>×</button></form>
+    </div>
+    <p id="bank-summary" class="hint" hidden></p>
+    <input id="bank-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    <button id="choose-bank" class="primary" type="button">选择 .docx 文件</button>
+    <p id="bank-status" class="status" role="status"></p>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-header">
+      <h2 id="settings-title">AI 设置</h2>
+      <form method="dialog"><button class="close" type="submit" aria-label="关闭" autofocus>×</button></form>
+    </div>
+    <p id="settings-note" class="hint" hidden></p>
+    <form id="settings-form" hidden>
+      <label for="base-url">API 地址</label>
+      <input id="base-url" type="url" inputmode="url" placeholder="https://" autocomplete="off" spellcheck="false" required>
+      <label for="model">模型</label>
+      <input id="model" type="text" autocomplete="off" spellcheck="false" required>
+      <label for="api-key">API 密钥</label>
+      <input id="api-key" type="password" autocomplete="new-password" aria-describedby="key-hint">
+      <p id="key-hint" class="hint"></p>
+      <div class="form-actions">
+        <button id="test-settings" class="secondary" type="button">测试连接</button>
+        <button class="primary" type="submit">保存设置</button>
+      </div>
+    </form>
+    <p id="settings-status" class="status" role="status"></p>
+  </dialog>
+</body>
+</html>
