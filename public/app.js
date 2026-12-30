@@ -4,7 +4,6 @@ const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const MAX_CANVAS_PIXELS = 12_000_000;
 const MAX_CANVAS_EDGE = 16_384;
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
-const ACCESS_ERROR = "请在手机上打开电脑启动时显示的完整访问链接，再试一次。";
 
 const byId = (id) => document.getElementById(id);
 const photoInput = byId("photo");
@@ -12,6 +11,7 @@ const choosePhoto = byId("choose-photo");
 const photoStatus = byId("photo-status");
 const result = byId("result");
 const answers = byId("answers");
+const openBank = byId("open-bank");
 const bankDialog = byId("bank-dialog");
 const bankInput = byId("bank-file");
 const chooseBank = byId("choose-bank");
@@ -27,28 +27,9 @@ const keyInput = byId("api-key");
 const keyHint = byId("key-hint");
 const testSettings = byId("test-settings");
 const settingsControls = settingsForm.querySelectorAll("input, button");
-const accessToken = loadAccessToken();
 
 let settingsRequest;
 let settingsBusy = false;
-
-function loadAccessToken() {
-  const fragment = new URLSearchParams(location.hash.slice(1));
-  const launchToken = fragment.get("access");
-
-  if (fragment.has("access")) {
-    fragment.delete("access");
-    const remaining = fragment.toString();
-    history.replaceState(history.state, "", location.pathname + location.search + (remaining ? "#" + remaining : ""));
-  }
-
-  try {
-    if (launchToken) sessionStorage.setItem("quiz-access", launchToken);
-    return launchToken || sessionStorage.getItem("quiz-access");
-  } catch {
-    return launchToken;
-  }
-}
 
 function setStatus(element, message = "", isError = false) {
   element.toggleAttribute("data-error", isError);
@@ -56,26 +37,17 @@ function setStatus(element, message = "", isError = false) {
 }
 
 async function request(path, options, fallback) {
-  const headers = new Headers(options.headers);
-  if (accessToken) headers.set("X-Quiz-Access", accessToken);
-
   let response;
   try {
-    response = await fetch(path, { ...options, headers, cache: "no-store" });
+    response = await fetch(path, { ...options, cache: "no-store" });
   } catch {
-    throw new Error("无法连接答题服务。请确认电脑上的服务仍在运行，手机与电脑连接到同一网络，再试一次。");
+    throw new Error("无法连接答题服务。请确认电脑上的服务仍在运行，再试一次。");
   }
 
   const data = await response.json().catch(() => null);
   if (response.ok && !data?.error) return data;
 
   const serverError = typeof data?.error === "string" ? data.error.trim() : "";
-  const denied = response.status === 401 || response.status === 403;
-  const settingsRead = path === "/api/settings" && !options.method;
-  const pairingError = /未配对|访问码|访问令牌|完整手机地址|访问链接|access token|pairing|quiz.access/i.test(serverError);
-  if (denied && (settingsRead || pairingError)) {
-    throw new Error(ACCESS_ERROR);
-  }
   if (response.status === 413) {
     if (path === "/api/recognize") throw new Error("图片过大，请裁剪到题目区域后重试。");
     if (path === "/api/bank") throw new Error("Word 文件过大，请缩小文件后重试。");
@@ -95,6 +67,7 @@ function readSettings() {
         if (typeof data?.canConfigure !== "boolean") {
           throw new Error("无法读取设置，请确认服务已启动后重试。");
         }
+        openBank.hidden = !data.canConfigure;
         updateBank(data);
         return data;
       })
@@ -197,7 +170,7 @@ photoInput.addEventListener("change", async () => {
   }
 });
 
-byId("open-bank").addEventListener("click", () => bankDialog.showModal());
+openBank.addEventListener("click", () => bankDialog.showModal());
 chooseBank.addEventListener("click", () => bankInput.click());
 bankInput.addEventListener("change", async () => {
   const file = bankInput.files[0];

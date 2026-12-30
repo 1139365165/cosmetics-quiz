@@ -2,7 +2,6 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const { randomBytes, timingSafeEqual } = require('node:crypto');
 const { spawn } = require('node:child_process');
 const { recognize, testVision } = require('./ai');
 const { resolveAnswer, resolveOcrAnswer } = require('./matcher');
@@ -14,13 +13,18 @@ const root = path.join(__dirname, '..');
 const privateDir = path.join(root, '.local');
 const builtin = require('../work/questions.json');
 const port = Number(process.env.PORT || 18766);
-const access = randomBytes(24).toString('base64url');
+const publicUrl = new URL('https://gy.cvzs.cc.cd');
 const initialSettings = { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', apiKey: '' };
 const sharedAddresses = Object.values(os.networkInterfaces()).flat().filter(info =>
   info.family === 'IPv4' && !info.internal && !info.address.startsWith('169.254.')
 ).map(info => info.address);
 const localNames = new Set(['localhost', '127.0.0.1']);
-const hosts = new Set([...localNames, ...sharedAddresses].map(host => host + ':' + port));
+const originsByHost = new Map([...localNames, ...sharedAddresses].map(address => {
+  const host = address + ':' + port;
+  return [host, 'http://' + host];
+}));
+originsByHost.set(publicUrl.host, publicUrl.origin);
+const proxyHeaders = ['forwarded', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'cf-connecting-ip'];
 const files = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
@@ -48,8 +52,9 @@ let settings = readPrivate('settings.json', initialSettings);
 let bank = readPrivate('bank.json', null);
 
 function settingsForClient(canConfigure) {
+  if (!canConfigure) return { canConfigure };
   return {
-    baseUrl: canConfigure ? settings.baseUrl : '',
+    baseUrl: settings.baseUrl,
     model: settings.model,
     hasKey: Boolean(settings.apiKey),
     canConfigure,
@@ -125,10 +130,6 @@ function sendJson(res, code, value) {
 }
 
 async function handleApi(req, res, pathname, isLocal) {
-  const provided = Buffer.from(req.headers['x-quiz-access'] || '');
-  if (!isLocal && (provided.length !== access.length || !timingSafeEqual(provided, Buffer.from(access)))) {
-    throw new HttpError(403, '请用电脑启动窗口显示的完整手机地址打开。');
-  }
   const controller = new AbortController();
   res.on('close', () => controller.abort());
 
@@ -165,6 +166,7 @@ async function handleApi(req, res, pathname, isLocal) {
       return { answer };
     }
     case 'POST /api/bank': {
+      if (!isLocal) throw new HttpError(403, '请在启动服务的电脑上导入 Word 题库。');
       let filename;
       try {
         filename = decodeURIComponent(req.headers['x-filename'] || '').split(/[\\/]/).pop();
@@ -195,13 +197,15 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
   try {
-    const host = req.headers.host;
-    if (!hosts.has(host) || (req.headers.origin && req.headers.origin !== 'http://' + host)) {
+    const host = req.headers.host?.toLowerCase();
+    const origin = originsByHost.get(host);
+    if (!origin || (req.headers.origin !== undefined && req.headers.origin !== origin)) {
       throw new HttpError(403, '请使用启动窗口提供的访问地址。');
     }
     const pathname = req.url.split('?')[0];
     if (pathname.startsWith('/api/')) {
-      const isLocal = req.socket.remoteAddress === '127.0.0.1' && localNames.has(host.split(':')[0]);
+      const isLocal = req.socket.remoteAddress === '127.0.0.1' &&
+        localNames.has(host.split(':')[0]) && !proxyHeaders.some(name => name in req.headers);
       const result = await handleApi(req, res, pathname, isLocal);
       if (!res.destroyed) sendJson(res, 200, result);
       return;
@@ -231,8 +235,9 @@ server.listen(port, '0.0.0.0', () => {
   const localUrl = 'http://127.0.0.1:' + port + '/';
   console.log('电脑访问  ' + localUrl);
   for (const address of sharedAddresses) {
-    console.log('手机访问  http://' + address + ':' + port + '/#access=' + access);
+    console.log('手机访问  http://' + address + ':' + port + '/');
   }
+  console.log('公网访问  ' + publicUrl.href);
   if (!sharedAddresses.length) console.log('电脑连接 Wi-Fi 后重启服务，即可查看手机访问地址。');
   if (process.argv.includes('--open') && process.platform === 'win32') {
     const browser = spawn('rundll32.exe', ['url.dll,FileProtocolHandler', localUrl], { stdio: 'ignore', windowsHide: true });
