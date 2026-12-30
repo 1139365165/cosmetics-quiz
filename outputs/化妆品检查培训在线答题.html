@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>化妆品检查培训 · 在线答题</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --card-subtle: #f9fafb;
+    --text: #0f172a;
+    --text-secondary: #334155;
+    --muted: #64748b;
+    --border: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --primary: #0f766e;
+    --primary-hover: #115e59;
+    --primary-soft: #f0fdfa;
+    --primary-border: #99f6e4;
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --success-border: #a7f3d0;
+    --danger: #e11d48;
+    --danger-soft: #fff1f2;
+    --danger-border: #fecdd3;
+    --warning: #b45309;
+    --warning-soft: #fffbeb;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow: 0 8px 28px -6px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(at 12% 0%, rgba(15, 118, 110, 0.07) 0px, transparent 48%),
+      radial-gradient(at 88% 8%, rgba(14, 165, 233, 0.06) 0px, transparent 45%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .hrow {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 24px 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+    flex-shrink: 0;
+  }
+  header h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--card-subtle);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .mode-tabs button {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 13px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mode-tabs button:hover { color: var(--text); }
+  .mode-tabs button.on {
+    background: #fff;
+    color: var(--primary);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    margin-left: 4px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+    vertical-align: middle;
+  }
+  .tab-badge.zero { display: none; }
+  .spacer { flex: 1; }
+  #timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  #timer.warn {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger);
+  }
+  .hbtn {
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--text-secondary);
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .hbtn:hover { background: #f8fafc; border-color: rgba(15, 23, 42, 0.25); color: var(--text); }
+  .hbtn.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+  .hbtn.danger:hover { background: #be123c; border-color: #be123c; }
+  .progress {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .progress .bar {
+    flex: 1;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress .bar i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), #14b8a6);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover:not(:disabled) { background: #f8fafc; border-color: rgba(15, 23, 42, 0.25); color: var(--text); }
+  .btn.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
+  }
+  .btn.primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .btn.big { padding: 11px 32px; font-size: 15px; border-radius: 11px; }
+
+  .wrap {
+    max-width: 1140px;
+    margin: 22px auto 56px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 20px;
+    align-items: start;
+  }
+  .wrap.setup-mode {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+  }
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    box-shadow: var(--shadow-sm);
+  }
+  .wrong-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .wrong-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .wrong-summary {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .wrong-summary span { color: var(--muted); font-weight: 500; font-size: 12.5px; margin-left: 6px; }
+  .wrong-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .wrong-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .pill-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--card-subtle);
+    color: var(--text-secondary);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .pill-btn:hover { border-color: var(--primary-border); color: var(--primary); }
+  .pill-btn.on {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .btn.sm { padding: 5px 12px; font-size: 12.5px; border-radius: 8px; }
+  .btn.danger-outline {
+    color: var(--danger);
+    border-color: var(--danger-border);
+    background: #fff;
+  }
+  .btn.danger-outline:hover:not(:disabled) {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .btn.success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .btn.success:hover:not(:disabled) {
+    background: #047857;
+    border-color: #047857;
+    color: #fff;
+  }
+  .empty-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 42px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .empty-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 14px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .empty-box h2 { font-size: 20px; margin-bottom: 8px; }
+  .empty-box p { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  .empty-box .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .wrong-count-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+  }
+  .qhead-right {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .qhead-right .qmark { margin-left: 0; }
+  .explain-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .wb-tip {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--danger);
+    background: var(--danger-soft);
+    border: 1px solid var(--danger-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px 20px;
+    box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.25);
+    animation: modalIn 0.16s ease-out;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .modal-msg {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .btn.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+  .btn.danger:hover:not(:disabled) {
+    background: #be123c;
+    border-color: #be123c;
+    color: #fff;
+  }
+  .setup {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .setup h2 { font-size: 22px; margin-bottom: 8px; }
+  .setup p { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .setup-opts {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .setup-opts button {
+    min-width: 150px;
+    padding: 16px 22px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-strong);
+    background: #fff;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .setup-opts button span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .setup-opts button.on {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+  }
+  .setup-opts button.on span { color: var(--primary); }
+
+  .result {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    margin-bottom: 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .result.show { display: block; }
+  .result .score {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+    margin: 6px 0;
+  }
+  .result .detail { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; }
+  .result .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 96px;
+  }
+  .card.hidden { display: none; }
+  .qhead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .qnum { font-weight: 700; font-size: 14px; color: var(--text); }
+  .qtype {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .qtype.multi {
+    background: var(--warning-soft);
+    color: var(--warning);
+    border-color: #fde68a;
+  }
+  .qscore { font-size: 12.5px; color: var(--muted); }
+  .qmark {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .qmark.right { color: var(--success); }
+  .qmark.wrong { color: var(--danger); }
+  .qstem {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.65;
+  }
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .opt:hover:not(.locked) {
+    border-color: var(--primary-border);
+    background: #f7fdfc;
+  }
+  .opt.sel {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .opt.correct-missed {
+    border-color: var(--danger);
+    border-style: dashed;
+    background: var(--danger-soft);
+  }
+  .opt.wrongsel {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt.locked { cursor: default; }
+  .ol {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .opt.sel .ol { background: var(--primary); color: #fff; }
+  .opt.correct .ol { background: var(--success); color: #fff; }
+  .opt.wrongsel .ol, .opt.correct-missed .ol { background: var(--danger); color: #fff; }
+  .picked {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .explain {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card-subtle);
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .explain .ans { font-weight: 700; color: var(--success); }
+  .explain .ex { color: var(--text-secondary); margin-top: 4px; }
+  .explain .hz { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+  .side {
+    position: sticky;
+    top: 92px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .side h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .legend-item {
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--card-subtle);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 3px 7px 3px 3px;
+  }
+  .cell {
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+    min-width: 0;
+    transition: all 0.12s;
+    user-select: none;
+  }
+  .cell:hover { border-color: var(--primary); }
+  .cell.cur {
+    box-shadow: inset 0 0 0 2px var(--primary);
+    border-color: var(--primary);
+  }
+  .cell.done, .legend-item.done {
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: var(--primary);
+  }
+  .cell.right, .legend-item.right {
+    background: var(--success-soft);
+    border-color: var(--success-border);
+    color: var(--success);
+  }
+  .cell.wrong, .legend-item.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger);
+  }
+  .cell.pending, .legend-item.pending {
+    background: var(--warning-soft);
+    border-color: #fde68a;
+    color: var(--warning);
+  }
+  .cell-mark { font-size: 12px; line-height: 1; }
+
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; padding: 0 14px; }
+    .side { position: static; }
+    .hrow { padding: 10px 14px; }
+    .progress { padding: 0 14px 10px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </span>
+      <h1>化妆品检查培训 · 在线答题</h1>
+    </div>
+    <div class="mode-tabs">
+      <button id="tabPractice" class="on">练习模式</button>
+      <button id="tabExam">考试模式</button>
+      <button id="tabWrong">错题集<span class="tab-badge zero" id="wrongBadge">0</span></button>
+    </div>
+    <div class="spacer"></div>
+    <div id="timer" style="display:none">90:00</div>
+    <button class="hbtn danger" id="btnSubmit" style="display:none">交卷</button>
+    <button class="hbtn" id="btnRestart">重新出题</button>
+  </div>
+  <div class="progress">
+    <span id="progText">已答 0/100</span>
+    <div class="bar"><i id="progBar"></i></div>
+  </div>
+</header>
+
+<div class="wrap" id="pageWrap">
+  <div class="main" id="main">
+    <div class="toolbar" id="defaultToolbar">
+      判断20题 · 单选50题 · 多选30题 · 每题1分，共100分 ｜ 每次进入/重新出题都会打乱题目与选项顺序
+    </div>
+    <div class="wrong-bar" id="wrongBar" style="display:none"></div>
+    <div class="empty-box" id="wrongEmpty" style="display:none">
+      <div class="empty-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <h2>错题集目前是空的</h2>
+      <p>在「练习模式」答错，或「考试模式」交卷时选错的题目，都会自动收录到这里（未作答的题不收录）。</p>
+      <div class="btns">
+        <button class="btn primary" id="btnGoPractice">去练习模式</button>
+        <button class="btn" id="btnGoExam">去考试模式</button>
+      </div>
+    </div>
+    <div class="setup" id="examSetup" style="display:none">
+      <h2>考试设置</h2>
+      <p>从 100 道题中随机抽取，题目与选项顺序打乱，点击「开始考试」后开始计时。</p>
+      <div class="setup-opts">
+        <button data-qc="50">50 题<span>45 分钟</span></button>
+        <button data-qc="100" class="on">100 题<span>90 分钟</span></button>
+      </div>
+      <button class="btn primary big" id="btnStartExam">开始考试</button>
+    </div>
+    <div class="result" id="result"></div>
+    <div id="qlist"></div>
+  </div>
+  <aside class="side">
+    <h3>答题卡</h3>
+    <div class="legend" id="legend"></div>
+    <div class="grid" id="cardGrid"></div>
+  </aside>
+</div>
+
+<div class="modal-mask" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">提示</div>
+    <div class="modal-msg" id="modalMsg"></div>
+    <div class="modal-actions">
+      <button class="btn" id="modalCancel">取消</button>
+      <button class="btn primary" id="modalConfirm">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id":1,"type":"judge","stem":"化妆品是指以涂擦、喷洒或者其他类似方法，施用于皮肤、毛发、指甲、口唇等人体表面，以清洁、保护、美化、修饰为目的的日用化学工业产品。","opts":["正确","错误"],"answer":[0],"explain":"依据化妆品检查培训PPT第5页、化妆品法规宣贯培训PPT第9页：化妆品定义三要素为使用方式（涂擦、喷洒等）、施用部位（人体表面）、使用目的（清洁、保护、美化、修饰），属日用化学工业产品。","difficulty":"简单"},{"id":2,"type":"judge","stem":"化妆品可以宣称用于预防、治疗疾病，只要实际效果明显即可。","opts":["正确","错误"],"answer":[1],"explain":"依据化妆品检查培训PPT第6、18页：化妆品不得明示、暗示医疗作用，不得标注“药妆”；标签管理办法规定不得虚假或引人误解。","difficulty":"简单"},{"id":3,"type":"judge","stem":"香皂、牙膏参照普通化妆品的规定管理；宣称防龋、抑牙菌斑等功效的牙膏需进行功效评价。","opts":["正确","错误"],"answer":[0],"explain":"依据化妆品检查培训PPT第5页、化妆品法规宣贯培训PPT第9页：香皂、牙膏参照普通化妆品规定；牙膏宣称防龋、抑牙菌斑、抗牙本质敏感、减轻牙龈问题的需功效评价。","difficulty":"中等"},{"id":4,"type":"judge","stem":"用于染发、烫发、祛斑美白、防晒、防脱发的化妆品以及宣称新功效的化妆品为特殊化妆品。","opts":["正确","错误"],"answer":[0],"explain":"依据《化妆品监督管理条例》第十六条（化妆品检查培训PPT第10页、化妆品法规宣贯培训PPT第14页）：上述五类及宣称新功效的化妆品为特殊化妆品。","difficulty":"简单"},{"id":5,"type":"judge","stem":"特殊化妆品实行备案管理，普通化妆品实行注册管理。","opts":["正确","错误"],"answer":[1],"explain":"依据化妆品检查培训PPT第9页、化妆品法规宣贯培训PPT第13页：特殊化妆品实行注册管理（国务院药品监管部门），普通化妆品实行备案管理；题目将两者颠倒。","difficulty":"简单"},{"id":6,"type":"judge","stem":"特殊化妆品注册证有效期5年，普通化妆品备案长期有效。","opts":["正确","错误"],"answer":[0],"explain":"依据化妆品检查培训PPT第9、11、12页、化妆品法规宣贯培训PPT第13、15、16页：特殊化妆品注册证有效期5年，普通化妆品长期有效。","difficulty":"中等"},{"id":7,"type":"judge","stem":"国产普通化妆品上市销售前，应当向国务院药品监督管理部门备案。","opts":["正确","错误"],"answer":[1],"explain":"依据化妆品检查培训PPT第9页、化妆品法规宣贯培训PPT第13页：国产普通化妆品上市销售前向备案人所在地省、自治区、直辖市人民政府药品监管部门备案；进口化妆品才向国务院药品监管部门备案。","difficulty":"中等"},{"id":8,"type":"judge","stem":"进口化妆品在进口前应当向国务院药品监督管理部门备案。","opts":["正确","错误"],"answer":[0],"explain":"依据化妆品检查培训PPT第9页、化妆品法规宣贯培训PPT第13页：进口普通化妆品在进口前向国务院药品监管部门备案。","difficulty":"中等"},{"id":9,"type":"judge","stem":"化妆品经营者可以根据顾客需求自行配制化妆品销售。","opts":["正确","错误"],"answer":[1],"explain":"依据《化妆品监督管理条例》第三十八条（化妆品检查培训PPT第26页、化妆品法规宣贯培训PPT第30页）：化妆品经营者不得自行配制化妆品。","difficulty":"简单"},{"id":10,"type":"judge","stem":"化妆品标签应当在最小销售单元上标注；进口化妆品可直接使用中文标签或加贴，加贴内容应与原标签内容一致。","opts":["正确","错误"],"answer":[0],"explain":"依据化妆品检查培训PPT第16页、化妆品法规宣贯培训PPT第20页：标签以最小销售单元为对象，真实、完整、准确；进口加贴中文标签内容应与原标签一致。","difficulty":"中等"},{"id":11,"type":"judge","stem":"“纯天然”“药妆”“特效”等词语可以用于化妆品标签宣称。","opts":["正确","错误"],"answer":[1],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第20、22页、化妆品法规宣贯培训PPT第24、26页）：“特效”属绝对化禁用词，“纯天然”属虚假性禁用词，“药妆”属违规医疗术语宣称，均不得使用。","difficulty":"简单"},{"id":12,"type":"judge","stem":"儿童化妆品在外包装上除合格标志之外，还有“小金盾”标志。","opts":["正确","错误"],"answer":[0],"explain":"依据化妆品检查培训PPT第32页、化妆品法规宣贯培训PPT第44页：儿童化妆品外包装除合格标志外还有儿童化妆品“小金盾”标志。","difficulty":"简单"},{"id":13,"type":"judge","stem":"电子商务平台经营者发现平台内经营者有严重违法行为的，应当立即停止向其提供电子商务平台服务。","opts":["正确","错误"],"answer":[0],"explain":"依据《化妆品监督管理条例》第四十一条（化妆品法规宣贯培训PPT第32页）：发现严重违法行为的，应立即停止向违法的化妆品经营者提供电子商务平台服务。","difficulty":"简单"},{"id":14,"type":"judge","stem":"美容美发机构、宾馆等在经营中使用化妆品或为消费者提供化妆品的，不需履行化妆品经营者义务。","opts":["正确","错误"],"answer":[1],"explain":"依据《化妆品监督管理条例》第四十二条（化妆品检查培训PPT第27页、化妆品法规宣贯培训PPT第32页）：此类机构应履行本条例规定的化妆品经营者义务。","difficulty":"简单"},{"id":15,"type":"judge","stem":"经营超过使用期限的化妆品，货值金额不足1万元的，并处1万元以上5万元以下罚款。","opts":["正确","错误"],"answer":[0],"explain":"依据《化妆品监督管理条例》第六十条（化妆品法规宣贯培训PPT第35页）及化妆品法规宣贯培训PPT第40页：经营变质、超过使用期限化妆品，货值不足1万元并处1万元以上5万元以下罚款。","difficulty":"中等"},{"id":16,"type":"judge","stem":"经营无中文标签的进口普通化妆品，货值金额不足1万元的，并处5万元以上15万元以下罚款。","opts":["正确","错误"],"answer":[1],"explain":"依据化妆品检查培训PPT第28页、化妆品法规宣贯培训PPT第40页：无中文标签的普通化妆品货值不足1万元罚1万-3万元；5万-15万元适用于特殊用途化妆品。","difficulty":"中等"},{"id":17,"type":"judge","stem":"经营者履行进货查验记录等义务，且有证据证明其不知道所采购化妆品不符合强制性国家标准的，可以免除行政处罚。","opts":["正确","错误"],"answer":[0],"explain":"依据《化妆品监督管理条例》第六十八条免责条款（化妆品法规宣贯培训PPT第38页）：履行进货查验义务并能证明不知情的，收缴相关化妆品后可免除行政处罚。","difficulty":"中等"},{"id":18,"type":"judge","stem":"未依照规定建立并执行进货查验记录制度的，责令改正、给予警告，并处1万元以上3万元以下罚款。","opts":["正确","错误"],"answer":[0],"explain":"依据《化妆品监督管理条例》第六十二条（二）（化妆品法规宣贯培训PPT第37页）及化妆品法规宣贯培训PPT第39页：责令改正、警告，并处1万元以上3万元以下罚款。","difficulty":"中等"},{"id":19,"type":"judge","stem":"“专业”一词在任何化妆品上都可以使用。","opts":["正确","错误"],"answer":[1],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第22页、化妆品法规宣贯培训PPT第26页）：“专业”仅适用于在专业店或经专业培训人员使用的染发、烫发、指（趾）甲类等产品，用于其他产品属夸大性词意。","difficulty":"中等"},{"id":20,"type":"judge","stem":"“裸”用于“裸体”时属庸俗性词意不得使用，用于“裸妆”（如彩妆）时可以使用。","opts":["正确","错误"],"answer":[0],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第23页、化妆品法规宣贯培训PPT第27页）：庸俗性词意中“裸”用于裸体不得使用，用于裸妆可以使用。","difficulty":"中等"},{"id":21,"type":"single","stem":"《化妆品监督管理条例》自何时起施行？","opts":["2021年1月1日","2021年5月31日","2021年8月2日","2022年1月1日"],"answer":[0],"explain":"依据化妆品法规宣贯培训PPT第2页概况：化妆品监督管理条例2021年1月1日实施。","difficulty":"简单"},{"id":22,"type":"single","stem":"《化妆品生产经营监督管理办法》自何时起施行？","opts":["2021年1月1日","2021年8月2日","2022年1月1日","2021年9月30日"],"answer":[2],"explain":"依据化妆品检查培训PPT第2页、化妆品法规宣贯培训PPT第6页：《化妆品生产经营监督管理办法》2022年1月1日施行（2021年8月2日为其公布时间）。","difficulty":"中等"},{"id":23,"type":"single","stem":"下列哪一项不属于化妆品？","opts":["润肤膏霜","唇膏","空气清新剂","面膜"],"answer":[2],"explain":"依据化妆品检查培训PPT第7页、化妆品法规宣贯培训PPT第11页：空气清新剂不属于化妆品；润肤膏霜、唇膏、面膜为常见化妆品。","difficulty":"简单"},{"id":24,"type":"single","stem":"化妆品的施用部位是？","opts":["人体表面","人体内部器官","毛发内部","衣物织物"],"answer":[0],"explain":"依据化妆品检查培训PPT第5、6页、化妆品法规宣贯培训PPT第9、10页：施用于皮肤、毛发、指甲、口唇等人体表面；口服、注射等不属于化妆品。","difficulty":"简单"},{"id":25,"type":"single","stem":"我国对特殊化妆品实行哪种管理方式？","opts":["备案管理","注册管理","许可管理","自由销售"],"answer":[1],"explain":"依据化妆品检查培训PPT第9页、化妆品法规宣贯培训PPT第13页：特殊化妆品实行注册管理，由国务院药品监管部门注册。","difficulty":"简单"},{"id":26,"type":"single","stem":"特殊化妆品注册证有效期为？","opts":["3年","4年","5年","长期有效"],"answer":[2],"explain":"依据化妆品检查培训PPT第9、11页、化妆品法规宣贯培训PPT第13、15页：特殊化妆品注册证有效期5年；普通化妆品长期有效。","difficulty":"中等"},{"id":27,"type":"single","stem":"下列属于特殊化妆品的是？","opts":["染发化妆品","润肤乳","洗面奶","沐浴露"],"answer":[0],"explain":"依据《化妆品监督管理条例》第十六条（化妆品检查培训PPT第10页、化妆品法规宣贯培训PPT第14页）：染发、烫发、祛斑美白、防晒、防脱发及宣称新功效的化妆品为特殊化妆品。","difficulty":"简单"},{"id":28,"type":"single","stem":"国产普通化妆品上市销售前，应向哪个部门备案？","opts":["国务院药品监管部门","备案人所在地省级药监部门","县级市场监管部门","卫生健康部门"],"answer":[1],"explain":"依据化妆品检查培训PPT第9页、化妆品法规宣贯培训PPT第13页：国产普通化妆品上市销售前向备案人所在地省级人民政府药品监管部门备案。","difficulty":"中等"},{"id":29,"type":"single","stem":"生产许可证编号“浙妆20160030”中的“2016”表示？","opts":["流水号","年份","月份","地区码"],"answer":[1],"explain":"依据化妆品检查培训PPT第13页、化妆品法规宣贯培训PPT第17页：编号格式为省简称+妆+年份（4位）+流水号（4位），2016为年份。","difficulty":"中等"},{"id":30,"type":"single","stem":"进口特殊化妆品的批准文号格式是？","opts":["国妆特字G","国妆特进字J","国妆备进字J","浙G妆网备字"],"answer":[1],"explain":"依据化妆品检查培训PPT第14页、化妆品法规宣贯培训PPT第18页：进口特殊化妆品为“国妆特进字J20XXXXXX”，如国妆特进字J20160662。","difficulty":"中等"},{"id":31,"type":"single","stem":"国产普通化妆品的备案编号格式是？","opts":["国妆特字G","国妆特进字J","浙G妆网备字","国妆网备进字"],"answer":[2],"explain":"依据化妆品检查培训PPT第14页、化妆品法规宣贯培训PPT第18页：国产普通化妆品如“浙G妆网备字2017001737”。","difficulty":"中等"},{"id":32,"type":"single","stem":"化妆品标签必须标注的内容不包括？","opts":["产品名称、注册证号","全成分","法定代表人姓名","净含量"],"answer":[2],"explain":"依据化妆品检查培训PPT第17页、化妆品法规宣贯培训PPT第21页：必须标注7项内容，不含法定代表人姓名。","difficulty":"简单"},{"id":33,"type":"single","stem":"化妆品标签必须标注的项目共有几项？","opts":["5项","6项","7项","8项"],"answer":[2],"explain":"依据化妆品检查培训PPT第17页、化妆品法规宣贯培训PPT第21页：必须标注7项（产品名称及注册证号、企业名称地址、生产许可证编号、执行标准编号、全成分、净含量、使用期限方法警示）。","difficulty":"中等"},{"id":34,"type":"single","stem":"下列哪个词属于绝对化禁用语？","opts":["保湿","特效","温和","滋养"],"answer":[1],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第22页、化妆品法规宣贯培训PPT第26页）：绝对化词意包括特效、全效、强效、奇效、高效、速效等，“特效”属之。","difficulty":"简单"},{"id":35,"type":"single","stem":"“纯天然”属于《化妆品命名指南》中的哪类禁用词意？","opts":["绝对化词意","虚假性词意","医疗术语","庸俗性词意"],"answer":[1],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第22页、化妆品法规宣贯培训PPT第26页）：只添加部分天然产物成分却宣称“纯天然”属虚假性词意。","difficulty":"中等"},{"id":36,"type":"single","stem":"“处方”“药方”“药用”属于禁用语中的？","opts":["绝对化词意","医疗术语","虚假性词意","庸俗性词意"],"answer":[1],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第22页、化妆品法规宣贯培训PPT第26页）：处方、药方、药用、药物、医疗等属医疗术语禁用语。","difficulty":"中等"},{"id":37,"type":"single","stem":"“扁鹊”“华佗”“李时珍”属于禁用语中的？","opts":["医学名人姓名","医疗术语","绝对化词意","夸大性词意"],"answer":[0],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第23页、化妆品法规宣贯培训PPT第27页）：扁鹊、华佗、张仲景、李时珍属医学名人的姓名禁用语。","difficulty":"简单"},{"id":38,"type":"single","stem":"化妆品经营者应当建立并执行什么制度？","opts":["进货查验记录制度","生产许可制度","注册审批制度","不良反应豁免制度"],"answer":[0],"explain":"依据《化妆品监督管理条例》第三十八条（化妆品检查培训PPT第26页、化妆品法规宣贯培训PPT第30页）：化妆品经营者应建立并执行进货查验记录制度。","difficulty":"简单"},{"id":39,"type":"single","stem":"根据第三十八条，进货查验记录制度查验的内容不包括？","opts":["供货者市场主体登记证明","化妆品注册或备案情况","产品出厂检验合格证明","供货者家庭住址"],"answer":[3],"explain":"依据《化妆品监督管理条例》第三十八条：查验供货者市场主体登记证明、注册或备案情况、出厂检验合格证明，如实记录并保存凭证；不含家庭住址。","difficulty":"中等"},{"id":40,"type":"single","stem":"根据条例，化妆品经营者不得从事的行为是？","opts":["从合法企业采购","自行配制化妆品","建立验收记录","定期盘点"],"answer":[1],"explain":"依据《化妆品监督管理条例》第三十八条（化妆品检查培训PPT第26页、化妆品法规宣贯培训PPT第30页）：化妆品经营者不得自行配制化妆品。","difficulty":"简单"},{"id":41,"type":"single","stem":"根据第三十九条，对变质或超过使用期限的化妆品应当？","opts":["继续销售","定期检查并及时处理","降价处理","退回厂家即可"],"answer":[1],"explain":"依据《化妆品监督管理条例》第三十九条（化妆品检查培训PPT第26页、化妆品法规宣贯培训PPT第30页）：应按要求贮存运输，定期检查并及时处理变质或超过使用期限的化妆品。","difficulty":"简单"},{"id":42,"type":"single","stem":"电子商务平台经营者应对平台内化妆品经营者进行？","opts":["实名登记","免予登记","抽查即可","年度审计"],"answer":[0],"explain":"依据《化妆品监督管理条例》第四十一条（化妆品检查培训PPT第27页、化妆品法规宣贯培训PPT第32页）：电商平台经营者应对平台内化妆品经营者进行实名登记。","difficulty":"简单"},{"id":43,"type":"single","stem":"平台内化妆品经营者披露所经营化妆品信息的要求是？","opts":["全面、真实、准确、及时","自愿披露","只披露价格","仅披露品牌"],"answer":[0],"explain":"依据《化妆品监督管理条例》第四十一条（化妆品检查培训PPT第27页、化妆品法规宣贯培训PPT第32页）：平台内经营者应全面、真实、准确、及时披露所经营化妆品的信息。","difficulty":"简单"},{"id":44,"type":"single","stem":"集中交易市场开办者发现入场经营者违法，应报告所在地？","opts":["县级药监部门","省级药监部门","国务院药监部门","卫生健康部门"],"answer":[0],"explain":"依据《化妆品监督管理条例》第四十条（化妆品法规宣贯培训PPT第31页）：及时制止并报告所在地县级人民政府负责药品监督管理的部门。","difficulty":"中等"},{"id":45,"type":"single","stem":"电商平台发现平台内经营者违法，应报告平台经营者所在地？","opts":["县级药监部门","市级药监部门","省级药监部门","国务院药监部门"],"answer":[2],"explain":"依据《化妆品监督管理条例》第四十一条（化妆品检查培训PPT第27页、化妆品法规宣贯培训PPT第32页）：报告电子商务平台经营者所在地省级人民政府药品监督管理部门。","difficulty":"中等"},{"id":46,"type":"single","stem":"美容美发机构、宾馆等使用化妆品应履行？","opts":["化妆品经营者义务","生产者义务","注册人义务","备案人义务"],"answer":[0],"explain":"依据《化妆品监督管理条例》第四十二条：在经营中使用化妆品或为消费者提供化妆品的，应履行本条例规定的化妆品经营者义务。","difficulty":"简单"},{"id":47,"type":"single","stem":"儿童化妆品外包装特有的标志是？","opts":["合格标志","小金盾","蓝帽子","保健食品标志"],"answer":[1],"explain":"依据化妆品检查培训PPT第32页、化妆品法规宣贯培训PPT第44页：儿童化妆品外包装除合格标志外还有“小金盾”标志。","difficulty":"简单"},{"id":48,"type":"single","stem":"进口化妆品应提供同批次产品的？","opts":["检验检疫证明","生产许可证","营业执照","购销发票"],"answer":[0],"explain":"依据化妆品检查培训PPT第33页、化妆品法规宣贯培训PPT第45页：进口化妆品应提供同批次产品的检验检疫证明，并在有效期内进口。","difficulty":"中等"},{"id":49,"type":"single","stem":"检查发现无验收记录的，处理措施是？","opts":["责令改正、警告，并处1万-3万元罚款","直接吊销许可证","没收全部商品","无需处罚"],"answer":[0],"explain":"依据化妆品法规宣贯培训PPT第39页：无验收记录，责令改正、给予警告，并处1万元以上3万元以下罚款；对应《化妆品监督管理条例》第六十二条。","difficulty":"中等"},{"id":50,"type":"single","stem":"经营过期化妆品，货值金额不足1万元的，罚款区间是？","opts":["1万-3万元","1万-5万元","5万-15万元","15万-30万元"],"answer":[1],"explain":"依据化妆品检查培训PPT第28页、化妆品法规宣贯培训PPT第40页及《化妆品监督管理条例》第六十条：货值不足1万元经营变质、超期化妆品罚1万元以上5万元以下。","difficulty":"中等"},{"id":51,"type":"single","stem":"经营无中文标签的特殊用途化妆品，货值不足1万元罚款？","opts":["1万-3万元","1万-5万元","5万-15万元","3万-10万元"],"answer":[2],"explain":"依据化妆品检查培训PPT第28页、化妆品法规宣贯培训PPT第40页：无中文标签的特殊用途化妆品货值不足1万元罚5万元以上15万元以下。","difficulty":"中等"},{"id":52,"type":"single","stem":"经营无中文标签的普通化妆品，货值不足1万元罚款？","opts":["1万-3万元","5万-15万元","1万-5万元","3万-10万元"],"answer":[0],"explain":"依据化妆品检查培训PPT第28页、化妆品法规宣贯培训PPT第40页：无中文标签的普通化妆品货值不足1万元罚1万元以上3万元以下。","difficulty":"中等"},{"id":53,"type":"single","stem":"生产经营或进口未经注册的特殊化妆品，货值不足1万元罚款？","opts":["1万-3万元","1万-5万元","5万-15万元","3万-10万元"],"answer":[2],"explain":"依据《化妆品监督管理条例》第五十九条（二）（化妆品法规宣贯培训PPT第34页）：货值不足1万元罚5万元以上15万元以下。","difficulty":"中等"},{"id":54,"type":"single","stem":"经营未备案的普通化妆品，货值不足1万元罚款？","opts":["1万-3万元","5万-15万元","1万-5万元","3万-10万元"],"answer":[0],"explain":"依据《化妆品监督管理条例》第六十一条（一）（化妆品法规宣贯培训PPT第36页）：货值不足1万元罚1万元以上3万元以下。","difficulty":"中等"},{"id":55,"type":"single","stem":"更改化妆品使用期限，货值不足1万元罚款？","opts":["1万-3万元","1万-5万元","5万-15万元","3万-10万元"],"answer":[1],"explain":"依据《化妆品监督管理条例》第六十条（四）（化妆品法规宣贯培训PPT第35页）：货值不足1万元罚1万元以上5万元以下。","difficulty":"中等"},{"id":56,"type":"single","stem":"第五十九条规定情节严重时，多少年内不予办理备案或受理许可申请？","opts":["3年","5年","10年","终身"],"answer":[2],"explain":"依据《化妆品监督管理条例》第五十九条（化妆品法规宣贯培训PPT第34页）：情节严重者10年内不予办理备案或受理行政许可申请。","difficulty":"中等"},{"id":57,"type":"single","stem":"第六十一条规定情节严重时，多少年内禁止从事化妆品生产经营活动？","opts":["3年","5年","10年","终身"],"answer":[1],"explain":"依据《化妆品监督管理条例》第六十一条（化妆品法规宣贯培训PPT第36页）：情节严重者5年内禁止其从事化妆品生产经营活动。","difficulty":"中等"},{"id":58,"type":"single","stem":"未按规定监测、报告化妆品不良反应，依据第六十二条应如何处罚？","opts":["责令改正、警告，并处1万-3万元","5万-15万元","1万-5万元","3万-10万元"],"answer":[0],"explain":"依据《化妆品监督管理条例》第六十二条（五）（化妆品法规宣贯培训PPT第37页）：责令改正、警告，并处1万元以上3万元以下罚款。","difficulty":"中等"},{"id":59,"type":"single","stem":"化妆品经营者的免责条款规定在条例第几条？","opts":["第六十条","第六十二条","第六十六条","第六十八条"],"answer":[3],"explain":"依据《化妆品监督管理条例》第六十八条（化妆品法规宣贯培训PPT第38页）：履行进货查验义务且能证明不知情的，可免除行政处罚。","difficulty":"中等"},{"id":60,"type":"single","stem":"日常检查中查询化妆品注册备案信息可使用？","opts":["化妆品监管APP/微信小程序","淘宝网","微信朋友圈","短视频平台"],"answer":[0],"explain":"依据化妆品检查培训PPT第1页、化妆品法规宣贯培训PPT第3、5页：日常检查使用化妆品APP，另有微信小程序“化妆品监管”。","difficulty":"简单"},{"id":61,"type":"single","stem":"国家药品监督管理局官方网站域名是？","opts":["nmpa.gov.cn","gov.cn","samr.gov.cn","nhc.gov.cn"],"answer":[0],"explain":"依据化妆品法规宣贯培训PPT第4页：国家药品监督管理局网站 https://www.nmpa.gov.cn/。","difficulty":"简单"},{"id":62,"type":"single","stem":"《儿童化妆品监督管理规定》自何时实施？","opts":["2021年1月1日","2021年5月31日","2021年9月30日","2022年1月1日"],"answer":[2],"explain":"依据化妆品法规宣贯培训PPT第2页概况：儿童化妆品监督管理规定2021年9月30日。","difficulty":"中等"},{"id":63,"type":"single","stem":"《化妆品标签管理办法》自何时实施？","opts":["2021年1月7日","2021年5月31日","2021年8月2日","2021年9月30日"],"answer":[1],"explain":"依据化妆品法规宣贯培训PPT第2页概况：化妆品标签管理办法2021年5月31日。","difficulty":"中等"},{"id":64,"type":"single","stem":"宣称防龋、抑牙菌斑、抗牙本质敏感、减轻牙龈问题功效的产品是？","opts":["香皂","牙膏","洗面奶","洗发水"],"answer":[1],"explain":"依据化妆品检查培训PPT第5页、化妆品法规宣贯培训PPT第9页：牙膏宣称防龋、抑牙菌斑、抗牙本质敏感、减轻牙龈问题的需进行功效评价。","difficulty":"简单"},{"id":65,"type":"single","stem":"下列属于明示、暗示医疗作用效果的禁用语是？","opts":["保湿","消炎","清洁","滋润"],"answer":[1],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第23页、化妆品法规宣贯培训PPT第27页）：抗菌、抑菌、消炎、抗炎、抗敏、脱敏等属明示或暗示医疗作用的禁用语。","difficulty":"简单"},{"id":66,"type":"single","stem":"“解码”“数码”“智能”“红外线”属于禁用语中的？","opts":["与产品特性无关联","医疗术语","绝对化词意","庸俗性词意"],"answer":[0],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第23页、化妆品法规宣贯培训PPT第27页）：与产品特性没有关联、消费者不易理解的词意，如解码、数码、智能、红外线。","difficulty":"中等"},{"id":67,"type":"single","stem":"“专业”一词依《化妆品命名指南》可用于？","opts":["所有化妆品","专业店或经培训人员使用的染发烫发指趾甲类","儿童化妆品","普通护肤类"],"answer":[1],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第22页、化妆品法规宣贯培训PPT第26页）：可用于专业店或经专业培训人员使用的染发、烫发、指（趾）甲类等产品。","difficulty":"中等"},{"id":68,"type":"single","stem":"进口化妆品的生产批号应？","opts":["与购进产品可对应","随意编制","无需标注","只标有效期"],"answer":[0],"explain":"依据化妆品检查培训PPT第33页、化妆品法规宣贯培训PPT第45页：生产批号应与购进产品可对应。","difficulty":"简单"},{"id":69,"type":"single","stem":"化妆品集中交易市场开办者应定期对入场经营者？","opts":["进行检查","收取费用","开展培训","评级挂牌"],"answer":[0],"explain":"依据《化妆品监督管理条例》第四十条（化妆品法规宣贯培训PPT第31页）：承担入场经营者管理责任，定期对入场化妆品经营者进行检查。","difficulty":"简单"},{"id":70,"type":"single","stem":"试用装的标签要求是？","opts":["写明拆封日期、使用期限","无需标签","只需品名","只需价格"],"answer":[0],"explain":"依据化妆品检查培训PPT第29页、化妆品法规宣贯培训PPT第41页经营要求：试用装要求有标签，写明拆封日期、使用期限。","difficulty":"简单"},{"id":71,"type":"multi","stem":"化妆品定义的要素包括？","opts":["涂擦、喷洒等类似方法","施用于人体表面","清洁、保护、美化、修饰目的","日用化学工业产品"],"answer":[0,1,2,3],"explain":"依据化妆品检查培训PPT第5、6页、化妆品法规宣贯培训PPT第9、10页：四项均为化妆品定义要素。","difficulty":"简单"},{"id":72,"type":"multi","stem":"下列各项中属于特殊化妆品类别的有？","opts":["染发","祛斑美白","防晒","防脱发"],"answer":[0,1,2,3],"explain":"依据《化妆品监督管理条例》第十六条（化妆品检查培训PPT第10页、化妆品法规宣贯培训PPT第14页）：染发、烫发、祛斑美白、防晒、防脱发及宣称新功效的化妆品为特殊化妆品。","difficulty":"简单"},{"id":73,"type":"multi","stem":"我国化妆品按风险程度分为？","opts":["特殊化妆品","普通化妆品","处方化妆品","药用化妆品"],"answer":[0,1],"explain":"依据化妆品检查培训PPT第9页、化妆品法规宣贯培训PPT第13页：按风险程度分为特殊化妆品和普通化妆品；不存在“处方/药用化妆品”法定类别。","difficulty":"简单"},{"id":74,"type":"multi","stem":"下列情形中应按特殊化妆品管理的是？","opts":["宣称新功效","烫发","祛斑美白","防晒"],"answer":[0,1,2,3],"explain":"依据《化妆品监督管理条例》第十六条：宣称新功效的化妆品及染发、烫发、祛斑美白、防晒、防脱发为特殊化妆品。","difficulty":"中等"},{"id":75,"type":"multi","stem":"化妆品标签必须标注的内容包括？","opts":["产品名称、注册证号","企业名称地址、生产许可证编号","执行标准编号、全成分","净含量、使用期限方法警示"],"answer":[0,1,2,3],"explain":"依据化妆品检查培训PPT第17页、化妆品法规宣贯培训PPT第21页：必须标注的7项内容，四个选项均涵盖。","difficulty":"中等"},{"id":76,"type":"multi","stem":"化妆品标签不得标注的内容包括？","opts":["明示或暗示医疗作用","虚假或引人误解","违反社会公序良俗","全成分"],"answer":[0,1,2],"explain":"依据化妆品检查培训PPT第18页、化妆品法规宣贯培训PPT第22页：不得标注前三项；全成分属于必须标注内容。","difficulty":"简单"},{"id":77,"type":"multi","stem":"属于绝对化禁用词意的有？","opts":["特效","第一","顶级","换肤"],"answer":[0,1,2,3],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第22页、化妆品法规宣贯培训PPT第26页）：特效、第一、顶级、换肤等均属绝对化词意禁用语。","difficulty":"中等"},{"id":78,"type":"multi","stem":"属于医疗术语禁用语的有？","opts":["处方","治疗","妊娠纹","各种疾病名称"],"answer":[0,1,2,3],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第22页、化妆品法规宣贯培训PPT第26页）：处方、药方、医疗、医治、治疗、妊娠纹、各类皮肤病及疾病名称属医疗术语。","difficulty":"中等"},{"id":79,"type":"multi","stem":"属于明示、暗示医疗作用效果禁用语的有？","opts":["抗菌","消炎","脱敏","生发"],"answer":[0,1,2,3],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第23页、化妆品法规宣贯培训PPT第27页）：抗菌、消炎、脱敏、生发等均属此类禁用语。","difficulty":"中等"},{"id":80,"type":"multi","stem":"属于医学名人姓名禁用语的有？","opts":["扁鹊","华佗","张仲景","李时珍"],"answer":[0,1,2,3],"explain":"依据《化妆品命名指南》（化妆品检查培训PPT第23页、化妆品法规宣贯培训PPT第27页）：扁鹊、华佗、张仲景、李时珍属医学名人的姓名禁用语。","difficulty":"简单"},{"id":81,"type":"multi","stem":"化妆品经营要求包括？","opts":["从合法企业采购","做好验收记录","定期盘点","试用装标签写明拆封日期和使用期限"],"answer":[0,1,2,3],"explain":"依据化妆品检查培训PPT第29页、化妆品法规宣贯培训PPT第41页经营要求5条，四项均属之；另含不得经营无中文标签进口化妆品。","difficulty":"简单"},{"id":82,"type":"multi","stem":"进货查验记录制度中应查验并保存的内容包括？","opts":["供货者市场主体登记证明","化妆品注册或备案情况","产品出厂检验合格证明","如实记录并保存相关凭证"],"answer":[0,1,2,3],"explain":"依据《化妆品监督管理条例》第三十八条（化妆品检查培训PPT第26页、化妆品法规宣贯培训PPT第30页）：四项均为查验与记录保存内容。","difficulty":"中等"},{"id":83,"type":"multi","stem":"电商平台经营者的义务包括？","opts":["对平台内经营者实名登记","承担管理责任","发现违法及时制止并报告","严重违法立即停止平台服务"],"answer":[0,1,2,3],"explain":"依据《化妆品监督管理条例》第四十一条（化妆品检查培训PPT第27页、化妆品法规宣贯培训PPT第32页）：四项均为电商平台经营者义务。","difficulty":"中等"},{"id":84,"type":"multi","stem":"应履行化妆品经营者义务的主体包括？","opts":["美容美发机构","宾馆","经营中使用化妆品的单位","为消费者提供化妆品的单位"],"answer":[0,1,2,3],"explain":"依据《化妆品监督管理条例》第四十二条（化妆品检查培训PPT第27页、化妆品法规宣贯培训PPT第32页）：上述主体在经营中使用或提供化妆品的均应履行经营者义务。","difficulty":"中等"},{"id":85,"type":"multi","stem":"关于无中文标签化妆品处罚说法正确的是？","opts":["特殊用途货值不足1万元罚5万-15万元","普通货值不足1万元罚1万-3万元","均按5万-15万元处罚","均不处罚"],"answer":[0,1],"explain":"依据化妆品检查培训PPT第28页、化妆品法规宣贯培训PPT第40页：特殊用途5万-15万元，普通1万-3万元，区分处理。","difficulty":"中等"},{"id":86,"type":"multi","stem":"第六十条规定的处罚情形包括？","opts":["不符合强制性国家标准","更改化妆品使用期限","擅自配制或经营变质超期化妆品","责令召回拒不召回"],"answer":[0,1,2,3],"explain":"依据《化妆品监督管理条例》第六十条（化妆品法规宣贯培训PPT第35页）：（二）（四）（五）（六）项涵盖上述情形。","difficulty":"中等"},{"id":87,"type":"multi","stem":"第六十二条规定的处罚情形包括？","opts":["未建立并执行进货查验记录制度","未按规定贮存、运输化妆品","未按规定监测报告不良反应","经营未备案普通化妆品"],"answer":[0,1,2],"explain":"依据《化妆品监督管理条例》第六十二条（化妆品法规宣贯培训PPT第37页）：（二）（四）（五）项属之；经营未备案普通化妆品属第六十一条。","difficulty":"中等"},{"id":88,"type":"multi","stem":"第六十一条规定的处罚情形包括？","opts":["经营未备案的普通化妆品","生产经营标签不符合规定的化妆品","生产经营未经注册的特殊化妆品","更改化妆品使用期限"],"answer":[0,1],"explain":"依据《化妆品监督管理条例》第六十一条（化妆品法规宣贯培训PPT第36页）：（一）（五）项属之；后两项分别属第五十九条、第六十条。","difficulty":"中等"},{"id":89,"type":"multi","stem":"第五十九条规定情节严重时的后果包括？","opts":["责令停产停业","10年内不予办理备案或受理许可申请","责任人处以上一年度收入3-5倍罚款","终身禁止从事化妆品生产经营活动"],"answer":[0,1,2,3],"explain":"依据《化妆品监督管理条例》第五十九条（化妆品法规宣贯培训PPT第34页）：情节严重时上述后果均适用。","difficulty":"中等"},{"id":90,"type":"multi","stem":"检查中发现的常见问题包括？","opts":["无验收记录","查不到备案号或标签不符合规定","经营过期化妆品","经营无中文标签化妆品"],"answer":[0,1,2,3],"explain":"依据化妆品法规宣贯培训PPT第39、40页：检查发现的问题涵盖上述四项，试用装拆除包装无产品信息亦属标签问题。","difficulty":"简单"},{"id":91,"type":"multi","stem":"进口化妆品的相关要求包括？","opts":["提供同批次检验检疫证明","在许可批件或备案凭证有效期内进口","生产批号与购进产品可对应","无需中文标签"],"answer":[0,1,2],"explain":"依据化妆品检查培训PPT第33页、化妆品法规宣贯培训PPT第45页：前三项为要求；进口化妆品须有中文标签。","difficulty":"中等"},{"id":92,"type":"multi","stem":"关于儿童化妆品说法正确的是？","opts":["外包装有合格标志","外包装有“小金盾”标志","属于化妆品管理范畴","可标注“药妆”"],"answer":[0,1,2],"explain":"依据化妆品检查培训PPT第32页、化妆品法规宣贯培训PPT第44页：儿童化妆品有合格标志及小金盾标志；“药妆”属违规宣称。","difficulty":"简单"},{"id":93,"type":"multi","stem":"关于香皂、牙膏说法正确的是？","opts":["参照普通化妆品规定管理","宣称防龋等功效的牙膏需功效评价","属特殊化妆品","相关管理办法另行规定"],"answer":[0,1,3],"explain":"依据化妆品检查培训PPT第5页、化妆品法规宣贯培训PPT第9页：香皂、牙膏参照普通化妆品规定，牙膏功效宣称需评价，并提及牙膏管理办法。","difficulty":"中等"},{"id":94,"type":"multi","stem":"下列属于违规宣称、不得用于标签的有？","opts":["药妆","纯天然","立即美白","王医生"],"answer":[0,1,2,3],"explain":"依据化妆品检查培训PPT第20、22页、化妆品法规宣贯培训PPT第24、26页：四者分别属医疗术语、虚假性、绝对化/夸大及医疗相关违规宣称。","difficulty":"中等"},{"id":95,"type":"multi","stem":"查询化妆品监管信息的合法渠道包括？","opts":["国家药监局网站nmpa.gov.cn","微信小程序“化妆品监管”","日常检查化妆品APP","微信朋友圈代购"],"answer":[0,1,2],"explain":"依据化妆品检查培训PPT第1页、化妆品法规宣贯培训PPT第3-5页：前三项为官方渠道；朋友圈采购不合规（化妆品法规宣贯培训PPT第41页）。","difficulty":"简单"},{"id":96,"type":"multi","stem":"生产许可证编号“浙妆20160030”包含的信息有？","opts":["省份简称“浙”","“妆”字","年份2016","流水号0030"],"answer":[0,1,2,3],"explain":"依据化妆品检查培训PPT第13页、化妆品法规宣贯培训PPT第17页：格式为省简称+妆+年份（4位）+流水号（4位）。","difficulty":"中等"},{"id":97,"type":"multi","stem":"第六十八条免责条款的适用条件包括？","opts":["履行进货查验记录等义务","有证据证明不知道所采购化妆品不符合标准","主动报告违法行为","所涉化妆品被收缴"],"answer":[0,1],"explain":"依据《化妆品监督管理条例》第六十八条（化妆品法规宣贯培训PPT第38页）：履行义务且能证明不知情是适用前提；收缴为处理结果而非条件。","difficulty":"中等"},{"id":98,"type":"multi","stem":"化妆品贮存、运输要求包括？","opts":["依照有关法律法规","依照标签标示要求","定期检查并及时处理变质或超期产品","随意堆放即可"],"answer":[0,1,2],"explain":"依据《化妆品监督管理条例》第三十九条（化妆品检查培训PPT第26页、化妆品法规宣贯培训PPT第30页）：前三项为要求。","difficulty":"简单"},{"id":99,"type":"multi","stem":"化妆品标签不得宣称、标注的内容包括？","opts":["预防、治疗疾病","药妆","医疗术语","全成分"],"answer":[0,1,2],"explain":"依据化妆品检查培训PPT第6、18、20页、化妆品法规宣贯培训PPT第10、22、24页：前三项违规；全成分为必须标注内容。","difficulty":"简单"},{"id":100,"type":"multi","stem":"关于普通化妆品说法正确的是？","opts":["实行备案管理","备案长期有效","国产向省级药监部门备案","注册证有效期5年"],"answer":[0,1,2],"explain":"依据化妆品检查培训PPT第9、12页、化妆品法规宣贯培训PPT第13、16页：普通化妆品备案、长期有效，国产向省级备案；注册证5年属特殊化妆品。","difficulty":"中等"}];
+const LS_KEY = 'cosmetics_quiz_v2';
+const EXAM_MIN = 90;
+function examMinutes(qcount) { return qcount === 50 ? 45 : 90; }
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let idx = copy.length - 1; idx > 0; idx--) {
+    const randIdx = Math.floor(Math.random() * (idx + 1));
+    [copy[idx], copy[randIdx]] = [copy[randIdx], copy[idx]];
+  }
+  return copy;
+}
+
+function newRound(mode) {
+  const qorder = shuffle(QUESTIONS.map((_, idx) => idx));
+  const oorders = {};
+  QUESTIONS.forEach((item, idx) => {
+    oorders[idx] = shuffle(item.opts.map((_, optIdx) => optIdx));
+  });
+  return {
+    mode,
+    roundId: Date.now(),
+    qorder,
+    oorders,
+    answers: {},
+    confirmed: {},
+    submitted: false,
+    started: mode !== 'exam',
+    qcount: 100,
+    examStart: null,
+    examEnd: null,
+    usedMs: null,
+    addedWrongCount: 0
+  };
+}
+
+function newWrongSession() {
+  return {
+    mode: 'wrong',
+    oorders: {},
+    answers: {},
+    confirmed: {},
+    submitted: false,
+    filterType: 'all',
+    sortBy: 'recent',
+    order: []
+  };
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_KEY));
+    if (saved && saved.practice && saved.exam && saved.activeMode) {
+      if (!saved.wrongBook || typeof saved.wrongBook !== 'object') saved.wrongBook = {};
+      if (!saved.wrongSession || typeof saved.wrongSession !== 'object') saved.wrongSession = newWrongSession();
+      if (!['practice', 'exam', 'wrong'].includes(saved.activeMode)) saved.activeMode = 'practice';
+      return saved;
+    }
+  } catch (err) {}
+  return {
+    practice: newRound('practice'),
+    exam: newRound('exam'),
+    wrongBook: {},
+    wrongSession: newWrongSession(),
+    activeMode: 'practice'
+  };
+}
+
+let quizState = loadState();
+let showWrongOnly = false;
+let modalResolver = null;
+
+function showModal(options) {
+  const opts = options || {};
+  const mask = document.getElementById('appModal');
+  const titleEl = document.getElementById('modalTitle');
+  const msgEl = document.getElementById('modalMsg');
+  const cancelBtn = document.getElementById('modalCancel');
+  const confirmBtn = document.getElementById('modalConfirm');
+
+  titleEl.textContent = opts.title || '提示';
+  msgEl.textContent = opts.message || '';
+  cancelBtn.textContent = opts.cancelText || '取消';
+  cancelBtn.style.display = opts.showCancel === false ? 'none' : '';
+  confirmBtn.textContent = opts.confirmText || '确定';
+  confirmBtn.className = 'btn ' + (opts.danger ? 'danger' : 'primary');
+  mask.classList.add('show');
+  confirmBtn.focus();
+
+  return new Promise(resolve => {
+    if (modalResolver) modalResolver(false);
+    modalResolver = resolve;
+  });
+}
+
+function closeModal(result) {
+  const mask = document.getElementById('appModal');
+  mask.classList.remove('show');
+  if (modalResolver) {
+    const resolve = modalResolver;
+    modalResolver = null;
+    resolve(result);
+  }
+}
+
+document.getElementById('modalCancel').onclick = () => closeModal(false);
+document.getElementById('modalConfirm').onclick = () => closeModal(true);
+document.getElementById('appModal').addEventListener('click', evt => {
+  if (evt.target.id === 'appModal' && document.getElementById('modalCancel').style.display !== 'none') {
+    closeModal(false);
+  }
+});
+document.addEventListener('keydown', evt => {
+  if (evt.key === 'Escape' && document.getElementById('appModal').classList.contains('show')) {
+    closeModal(false);
+  }
+});
+
+function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(quizState)); } catch (err) {}
+}
+
+function isExamMode() { return quizState.activeMode === 'exam'; }
+function isWrongMode() { return quizState.activeMode === 'wrong'; }
+
+function wrongBookIds() {
+  return Object.keys(quizState.wrongBook)
+    .map(key => +key)
+    .filter(qid => Number.isInteger(qid) && qid >= 0 && qid < QUESTIONS.length);
+}
+
+function ensureWrongOorder(qid) {
+  const session = quizState.wrongSession;
+  if (!session.oorders) session.oorders = {};
+  if (!session.oorders[qid] || session.oorders[qid].length !== QUESTIONS[qid].opts.length) {
+    session.oorders[qid] = shuffle(QUESTIONS[qid].opts.map((_, optIdx) => optIdx));
+  }
+}
+
+function syncWrongOrder(forceResort) {
+  const session = quizState.wrongSession;
+  if (!session.oorders) session.oorders = {};
+  if (!session.answers) session.answers = {};
+  if (!session.confirmed) session.confirmed = {};
+  if (!session.filterType) session.filterType = 'all';
+  if (!session.sortBy) session.sortBy = 'recent';
+  if (!Array.isArray(session.order)) session.order = [];
+
+  const ids = wrongBookIds();
+  const idSet = new Set(ids);
+  ids.forEach(qid => ensureWrongOorder(qid));
+
+  if (forceResort || session.order.length === 0) {
+    if (session.sortBy === 'random') {
+      session.order = shuffle(ids);
+    } else if (session.sortBy === 'count') {
+      session.order = ids.slice().sort((first, second) => {
+        const countDiff = (quizState.wrongBook[second].count || 1) - (quizState.wrongBook[first].count || 1);
+        if (countDiff !== 0) return countDiff;
+        return (quizState.wrongBook[second].lastWrongAt || 0) - (quizState.wrongBook[first].lastWrongAt || 0);
+      });
+    } else {
+      session.order = ids.slice().sort((first, second) => {
+        const timeDiff = (quizState.wrongBook[second].lastWrongAt || 0) - (quizState.wrongBook[first].lastWrongAt || 0);
+        if (timeDiff !== 0) return timeDiff;
+        return first - second;
+      });
+    }
+    return;
+  }
+
+  const existing = session.order.filter(qid => idSet.has(qid));
+  const existingSet = new Set(existing);
+  const newlyAdded = ids.filter(qid => !existingSet.has(qid));
+  newlyAdded.sort((first, second) => (quizState.wrongBook[second].lastWrongAt || 0) - (quizState.wrongBook[first].lastWrongAt || 0));
+  session.order = [...newlyAdded, ...existing];
+}
+
+function recordWrong(qid) {
+  const now = Date.now();
+  const entry = quizState.wrongBook[qid];
+  if (entry) {
+    entry.count = (entry.count || 1) + 1;
+    entry.lastWrongAt = now;
+  } else {
+    quizState.wrongBook[qid] = { count: 1, addedAt: now, lastWrongAt: now };
+  }
+  if (!isWrongMode()) {
+    delete quizState.wrongSession.answers[qid];
+    delete quizState.wrongSession.confirmed[qid];
+    quizState.wrongSession.oorders[qid] = shuffle(QUESTIONS[qid].opts.map((_, optIdx) => optIdx));
+    syncWrongOrder(false);
+  } else {
+    ensureWrongOorder(qid);
+  }
+}
+
+function removeFromWrongBook(qid) {
+  delete quizState.wrongBook[qid];
+  const session = quizState.wrongSession;
+  delete session.answers[qid];
+  delete session.confirmed[qid];
+  delete session.oorders[qid];
+  session.order = (session.order || []).filter(item => item !== qid);
+  save();
+  render();
+}
+
+function resetWrongSession() {
+  const session = quizState.wrongSession;
+  session.answers = {};
+  session.confirmed = {};
+  session.oorders = {};
+  session.sortBy = 'random';
+  wrongBookIds().forEach(qid => ensureWrongOorder(qid));
+  syncWrongOrder(true);
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function clearWrongBook() {
+  const total = wrongBookIds().length;
+  if (!total) return;
+  const ok = await showModal({
+    title: '清空错题集',
+    message: `确定要清空错题集中的全部 ${total} 道题吗？清空后无法恢复。`,
+    confirmText: '确认清空',
+    cancelText: '取消',
+    danger: true
+  });
+  if (!ok) return;
+  quizState.wrongBook = {};
+  quizState.wrongSession = newWrongSession();
+  save();
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function currentRound() {
+  if (isWrongMode()) {
+    syncWrongOrder(false);
+    return quizState.wrongSession;
+  }
+  const round = quizState[quizState.activeMode];
+  if (!round.confirmed) round.confirmed = {};
+  if (round.mode === 'exam' && round.started === undefined) {
+    round.started = true;
+    round.qcount = 100;
+    round.examStart = round.examEnd ? round.examEnd - EXAM_MIN * 60 * 1000 : null;
+  }
+  return round;
+}
+
+function visibleQids() {
+  const round = currentRound();
+  if (isWrongMode()) {
+    const filterType = round.filterType || 'all';
+    return (round.order || []).filter(qid => {
+      if (!quizState.wrongBook[qid]) return false;
+      return filterType === 'all' || QUESTIONS[qid].type === filterType;
+    });
+  }
+  return round.mode === 'exam' ? round.qorder.slice(0, round.qcount || 100) : round.qorder;
+}
+
+function selOrig(qid, selShuffled) {
+  const order = currentRound().oorders[qid];
+  return selShuffled.map(pos => order[pos]).sort((first, second) => first - second);
+}
+
+function isGradedInPractice(qid) {
+  const round = currentRound();
+  const question = QUESTIONS[qid];
+  const selected = round.answers[qid] || [];
+  if (question.type === 'multi') return !!round.confirmed[qid];
+  return selected.length > 0;
+}
+
+function isCorrect(qid) {
+  const question = QUESTIONS[qid];
+  const round = currentRound();
+  const selected = round.answers[qid];
+  if (!selected || !selected.length) return null;
+  const actual = selOrig(qid, selected);
+  const expected = [...question.answer].sort((first, second) => first - second);
+  return JSON.stringify(actual) === JSON.stringify(expected);
+}
+
+function answeredCount() {
+  const visibleList = visibleQids();
+  const round = currentRound();
+  if (!isExamMode()) {
+    return visibleList.filter(qid => isGradedInPractice(qid)).length;
+  }
+  const visibleSet = new Set(visibleList);
+  return Object.keys(round.answers).filter(key => visibleSet.has(+key) && round.answers[key].length).length;
+}
+
+function scoreOf() {
+  let score = 0;
+  const perType = { judge: [0, 0], single: [0, 0], multi: [0, 0] };
+  visibleQids().forEach(qid => {
+    const question = QUESTIONS[qid];
+    perType[question.type][1]++;
+    if (isCorrect(qid)) {
+      score++;
+      perType[question.type][0]++;
+    }
+  });
+  return { score, perType };
+}
+
+function fmtUsed(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const totalMin = Math.floor(totalSec / 60);
+  const remSec = totalSec % 60;
+  const hours = Math.floor(totalMin / 60);
+  if (hours > 0) return hours + '小时' + (totalMin % 60) + '分' + remSec + '秒';
+  if (totalMin > 0) return totalMin + '分' + remSec + '秒';
+  return remSec + '秒';
+}
+
+function render() {
+  const round = currentRound();
+  const exam = isExamMode();
+  const wrongMode = isWrongMode();
+  const totalWrong = wrongBookIds().length;
+
+  document.getElementById('tabPractice').classList.toggle('on', quizState.activeMode === 'practice');
+  document.getElementById('tabExam').classList.toggle('on', exam);
+  document.getElementById('tabWrong').classList.toggle('on', wrongMode);
+
+  const badgeEl = document.getElementById('wrongBadge');
+  badgeEl.textContent = totalWrong;
+  badgeEl.classList.toggle('zero', totalWrong === 0);
+
+  const showSetup = exam && !round.started;
+  const showWrongEmpty = wrongMode && totalWrong === 0;
+  const filteredWrongCount = wrongMode ? visibleQids().length : 0;
+  const hideSide = showSetup || showWrongEmpty || (wrongMode && filteredWrongCount === 0);
+
+  document.getElementById('btnSubmit').style.display = (exam && round.started && !round.submitted) ? '' : 'none';
+  document.getElementById('btnRestart').style.display = wrongMode ? 'none' : '';
+  const timerEl = document.getElementById('timer');
+  timerEl.style.display = (exam && round.started && !round.submitted) ? '' : 'none';
+  document.getElementById('defaultToolbar').style.display = wrongMode ? 'none' : '';
+  document.getElementById('wrongBar').style.display = (wrongMode && totalWrong > 0) ? '' : 'none';
+  document.getElementById('wrongEmpty').style.display = showWrongEmpty ? '' : 'none';
+  document.getElementById('examSetup').style.display = showSetup ? '' : 'none';
+  document.getElementById('qlist').style.display = (showSetup || showWrongEmpty) ? 'none' : '';
+  document.querySelector('.side').style.display = hideSide ? 'none' : '';
+  document.getElementById('pageWrap').classList.toggle('setup-mode', showSetup || showWrongEmpty);
+  document.querySelectorAll('#examSetup [data-qc]').forEach(btn => {
+    btn.classList.toggle('on', +btn.dataset.qc === (round.qcount || 100));
+  });
+
+  renderWrongBar();
+  renderQuestions();
+  renderCard();
+  renderProgress();
+  renderResult();
+}
+
+function renderWrongBar() {
+  const bar = document.getElementById('wrongBar');
+  if (!isWrongMode()) {
+    bar.innerHTML = '';
+    return;
+  }
+  const ids = wrongBookIds();
+  if (!ids.length) {
+    bar.innerHTML = '';
+    return;
+  }
+  const session = quizState.wrongSession;
+  const counts = { all: ids.length, judge: 0, single: 0, multi: 0 };
+  ids.forEach(qid => { counts[QUESTIONS[qid].type]++; });
+  const filterType = session.filterType || 'all';
+  const sortBy = session.sortBy || 'recent';
+
+  bar.innerHTML = `
+    <div class="wrong-bar-top">
+      <div class="wrong-summary">错题集共 ${ids.length} 题<span>重练答对后不会自动删除，确认掌握后可手动移出</span></div>
+      <div class="wrong-actions">
+        <button class="btn sm primary" id="btnWrongReset">重新乱序重练</button>
+        <button class="btn sm danger-outline" id="btnWrongClear">清空错题集</button>
+      </div>
+    </div>
+    <div class="wrong-controls">
+      <div class="pill-group">
+        <span class="pill-label">题型：</span>
+        <button class="pill-btn${filterType === 'all' ? ' on' : ''}" data-wfilter="all">全部 (${counts.all})</button>
+        <button class="pill-btn${filterType === 'judge' ? ' on' : ''}" data-wfilter="judge">判断 (${counts.judge})</button>
+        <button class="pill-btn${filterType === 'single' ? ' on' : ''}" data-wfilter="single">单选 (${counts.single})</button>
+        <button class="pill-btn${filterType === 'multi' ? ' on' : ''}" data-wfilter="multi">多选 (${counts.multi})</button>
+      </div>
+      <div class="pill-group">
+        <span class="pill-label">排序：</span>
+        <button class="pill-btn${sortBy === 'recent' ? ' on' : ''}" data-wsort="recent">最近做错</button>
+        <button class="pill-btn${sortBy === 'count' ? ' on' : ''}" data-wsort="count">错得最多</button>
+        <button class="pill-btn${sortBy === 'random' ? ' on' : ''}" data-wsort="random">随机顺序</button>
+      </div>
+    </div>`;
+
+  document.getElementById('btnWrongReset').onclick = () => resetWrongSession();
+  document.getElementById('btnWrongClear').onclick = () => clearWrongBook();
+  bar.querySelectorAll('[data-wfilter]').forEach(btn => {
+    btn.onclick = () => {
+      quizState.wrongSession.filterType = btn.dataset.wfilter;
+      save();
+      render();
+    };
+  });
+  bar.querySelectorAll('[data-wsort]').forEach(btn => {
+    btn.onclick = () => {
+      quizState.wrongSession.sortBy = btn.dataset.wsort;
+      syncWrongOrder(true);
+      save();
+      render();
+    };
+  });
+}
+
+function renderQuestions() {
+  const round = currentRound();
+  const exam = isExamMode();
+  const wrongMode = isWrongMode();
+  const list = document.getElementById('qlist');
+  list.innerHTML = '';
+
+  const qids = visibleQids();
+  if (wrongMode && wrongBookIds().length > 0 && qids.length === 0) {
+    list.innerHTML = `<div class="empty-box" style="padding:30px 24px">
+      <h2 style="font-size:17px">当前题型筛选下暂无错题</h2>
+      <p style="margin-bottom:16px">切换回「全部」可查看错题集中的其他题目。</p>
+      <div class="btns"><button class="btn primary" id="btnShowAllWrong">查看全部错题</button></div>
+    </div>`;
+    document.getElementById('btnShowAllWrong').onclick = () => {
+      quizState.wrongSession.filterType = 'all';
+      save();
+      render();
+    };
+    return;
+  }
+
+  qids.forEach((qid, displayIdx) => {
+    const question = QUESTIONS[qid];
+    const showCard = !showWrongOnly || (round.submitted && isCorrect(qid) !== true);
+    const cardDiv = document.createElement('div');
+    cardDiv.className = 'card' + (showCard ? '' : ' hidden');
+    cardDiv.id = 'q' + displayIdx;
+
+    const selected = round.answers[qid] || [];
+    const gradedResult = isCorrect(qid);
+    const isMultiPractice = !exam && question.type === 'multi';
+    const showFeedback = round.submitted || (!exam && isGradedInPractice(qid));
+    const wrongEntry = quizState.wrongBook[qid];
+
+    let headHtml = `<div class="qhead"><span class="qnum">第 ${displayIdx + 1} 题</span>
+      <span class="qtype${question.type === 'multi' ? ' multi' : ''}">${question.type === 'judge' ? '判断题' : question.type === 'single' ? '单选题' : '多选题'}</span>
+      <span class="qscore">1分${question.type === 'multi' ? ' · 少选/错选均不得分' : ''}</span>`;
+    if (wrongMode && wrongEntry) {
+      headHtml += `<span class="wrong-count-tag">已错 ${wrongEntry.count || 1} 次</span>`;
+    }
+    let rightHtml = '';
+    if (showFeedback && gradedResult !== null) {
+      rightHtml += `<span class="qmark ${gradedResult ? 'right' : 'wrong'}">${gradedResult ? '✔ 答对' : '✘ 答错'}</span>`;
+    } else if (round.submitted && gradedResult === null) {
+      rightHtml += '<span class="qmark wrong">✘ 未答</span>';
+    }
+    if (wrongMode) {
+      const mastered = showFeedback && gradedResult === true;
+      rightHtml += `<button class="btn sm ${mastered ? 'success' : ''}" data-remove-wrong="${qid}">${mastered ? '✓ 已掌握，移出' : '移出错题集'}</button>`;
+    }
+    if (rightHtml) headHtml += `<div class="qhead-right">${rightHtml}</div>`;
+    headHtml += '</div>';
+
+    let optsHtml = '';
+    question.opts.forEach((_, optPos) => {
+      const origIdx = round.oorders[qid][optPos];
+      const label = 'ABCDEF'[optPos];
+      const isPicked = selected.includes(optPos);
+      let cls = 'opt';
+      let locked = round.submitted;
+      let badge = '';
+      if (showFeedback) {
+        locked = true;
+        const isRightOption = question.answer.includes(origIdx);
+        if (isRightOption && isPicked) {
+          cls += ' correct';
+          badge = '<span class="picked" style="color:var(--success)">✓ 已选</span>';
+        } else if (isRightOption) {
+          if (question.type === 'multi') {
+            cls += ' correct-missed';
+            badge = '<span class="picked" style="color:var(--danger)">漏选（正确答案）</span>';
+          } else {
+            cls += ' correct';
+            badge = '<span class="picked" style="color:var(--success)">正确答案</span>';
+          }
+        } else if (isPicked) {
+          cls += ' wrongsel';
+          badge = '<span class="picked" style="color:var(--danger)">✓ 已选</span>';
+        }
+      } else if (isPicked) {
+        cls += ' sel';
+      }
+      if (locked) cls += ' locked';
+      optsHtml += `<div class="${cls}" data-q="${qid}" data-p="${optPos}"><span class="ol">${label}</span><span>${question.opts[origIdx]}</span>${badge}</div>`;
+    });
+
+    cardDiv.innerHTML = headHtml + `<div class="qstem">${question.stem}</div><div class="opts">${optsHtml}</div>`;
+
+    if (isMultiPractice && !showFeedback && selected.length > 0) {
+      const confirmWrap = document.createElement('div');
+      confirmWrap.style.marginTop = '12px';
+      confirmWrap.innerHTML = `<button class="btn primary" data-confirm="${qid}">确认答案（已选 ${selected.length} 项）</button>
+        <span style="font-size:12.5px;color:var(--muted);margin-left:8px">选完再点确认，多选少选/错选均不得分</span>`;
+      cardDiv.appendChild(confirmWrap);
+    }
+
+    if (showFeedback) {
+      const ansLabels = [...question.answer]
+        .map(origAns => round.oorders[qid].indexOf(origAns))
+        .sort((first, second) => first - second)
+        .map(pos => 'ABCDEF'[pos])
+        .join('、');
+      const selLabels = [...selected]
+        .sort((first, second) => first - second)
+        .map(pos => 'ABCDEF'[pos])
+        .join('、') || '未作答';
+      const explainDiv = document.createElement('div');
+      explainDiv.className = 'explain';
+      const showAddedTip = !wrongMode && gradedResult === false && !!quizState.wrongBook[qid];
+      explainDiv.innerHTML = `<div class="ans">正确答案：${ansLabels}</div>
+        <div class="hz">你的选择：${selLabels}</div>
+        <div class="ex">解析：${question.explain}</div>
+        <div class="explain-foot">
+          <span class="hz" style="margin-top:0">难度：${question.difficulty} · 原题号 #${question.id}</span>
+          ${showAddedTip ? '<span class="wb-tip">已自动收录进错题集</span>' : ''}
+        </div>`;
+      cardDiv.appendChild(explainDiv);
+    }
+
+    list.appendChild(cardDiv);
+  });
+
+  list.querySelectorAll('.opt').forEach(optEl => {
+    optEl.addEventListener('click', () => handleOptionClick(optEl));
+  });
+  list.querySelectorAll('[data-confirm]').forEach(confirmBtn => {
+    confirmBtn.addEventListener('click', () => {
+      const qid = +confirmBtn.dataset.confirm;
+      currentRound().confirmed[qid] = true;
+      if (isCorrect(qid) === false) {
+        recordWrong(qid);
+      }
+      save();
+      render();
+      const displayIdx = visibleQids().indexOf(qid);
+      const card = document.getElementById('q' + displayIdx);
+      if (card) card.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  list.querySelectorAll('[data-remove-wrong]').forEach(removeBtn => {
+    removeBtn.addEventListener('click', () => {
+      removeFromWrongBook(+removeBtn.dataset.removeWrong);
+    });
+  });
+}
+
+function handleOptionClick(optEl) {
+  const round = currentRound();
+  const qid = +optEl.dataset.q;
+  const pos = +optEl.dataset.p;
+  if (round.submitted) return;
+  if (!isExamMode() && isGradedInPractice(qid)) return;
+
+  const question = QUESTIONS[qid];
+  let selected = round.answers[qid] || [];
+  if (question.type === 'multi') {
+    selected = selected.includes(pos) ? selected.filter(item => item !== pos) : [...selected, pos];
+  } else {
+    selected = [pos];
+  }
+  if (selected.length) round.answers[qid] = selected;
+  else delete round.answers[qid];
+  if (!isExamMode() && question.type !== 'multi' && isCorrect(qid) === false) {
+    recordWrong(qid);
+  }
+  save();
+  render();
+  const displayIdx = visibleQids().indexOf(qid);
+  const card = document.getElementById('q' + displayIdx);
+  if (card) card.scrollIntoView({ block: 'nearest' });
+}
+
+const CARD_STATUSES = {
+  right: { label: '答对', mark: '✓' },
+  wrong: { label: '答错', mark: '×' },
+  pending: { label: '待确认', mark: '…' },
+  done: { label: '已答' },
+  unanswered: { label: '未答' }
+};
+
+function answerCardStatus(qid, round, exam) {
+  if (!round.answers[qid]?.length) return 'unanswered';
+  if (exam && !round.submitted) return 'done';
+  if (!exam && !isGradedInPractice(qid)) return 'pending';
+  return isCorrect(qid) ? 'right' : 'wrong';
+}
+
+function renderCard() {
+  const round = currentRound();
+  const exam = isExamMode();
+  const grid = document.getElementById('cardGrid');
+  const counts = { right: 0, wrong: 0, pending: 0, done: 0, unanswered: 0 };
+  grid.innerHTML = '';
+
+  visibleQids().forEach((qid, displayIdx) => {
+    const status = answerCardStatus(qid, round, exam);
+    const { label, mark } = CARD_STATUSES[status];
+    const number = displayIdx + 1;
+    counts[status]++;
+
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'cell ' + status;
+    cell.textContent = number;
+    cell.setAttribute('aria-label', '第 ' + number + ' 题，' + label);
+    if (mark) {
+      const icon = document.createElement('span');
+      icon.className = 'cell-mark';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = mark;
+      cell.appendChild(icon);
+    }
+    cell.addEventListener('click', () => {
+      const card = document.getElementById('q' + displayIdx);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.cell').forEach(node => node.classList.remove('cur'));
+        cell.classList.add('cur');
+      }
+    });
+    grid.appendChild(cell);
+  });
+
+  const summaryStatuses = exam && !round.submitted ? ['done'] : ['right', 'wrong'];
+  if (counts.pending) summaryStatuses.push('pending');
+  summaryStatuses.push('unanswered');
+
+  const legend = document.getElementById('legend');
+  legend.replaceChildren();
+  for (const status of summaryStatuses) {
+    const item = document.createElement('span');
+    item.className = 'legend-item ' + status;
+    item.textContent = CARD_STATUSES[status].label + ' ' + counts[status];
+    legend.appendChild(item);
+  }
+}
+
+function renderProgress() {
+  const round = currentRound();
+  const total = visibleQids().length;
+  const done = answeredCount();
+  if (isExamMode() && !round.started) {
+    document.getElementById('progText').textContent = '选择题量，点击「开始考试」开始计时';
+    document.getElementById('progBar').style.width = '0%';
+    return;
+  }
+  if (isWrongMode()) {
+    const totalWrong = wrongBookIds().length;
+    if (!totalWrong) {
+      document.getElementById('progText').textContent = '错题集暂无题目';
+      document.getElementById('progBar').style.width = '0%';
+      return;
+    }
+    const rightCount = visibleQids().filter(qid => isGradedInPractice(qid) && isCorrect(qid) === true).length;
+    document.getElementById('progText').textContent = `本轮已重练 ${done}/${total}（答对 ${rightCount}）`;
+    document.getElementById('progBar').style.width = (total ? (done / total) * 100 : 0) + '%';
+    return;
+  }
+  document.getElementById('progText').textContent = `已答 ${done}/${total}`;
+  document.getElementById('progBar').style.width = (total ? (done / total) * 100 : 0) + '%';
+}
+
+function renderResult() {
+  const round = currentRound();
+  const box = document.getElementById('result');
+  if (!(isExamMode() && round.submitted)) {
+    box.className = 'result';
+    box.innerHTML = '';
+    return;
+  }
+  const { score, perType } = scoreOf();
+  const total = visibleQids().length;
+  const wrongCount = visibleQids().filter(qid => isCorrect(qid) !== true).length;
+  const usedText = round.usedMs != null ? `用时 ${fmtUsed(round.usedMs)} ｜ ` : '';
+  const addedNote = round.addedWrongCount > 0 ? ` ｜ 本次选错 ${round.addedWrongCount} 题已自动加入错题集` : '';
+  const totalWrongBook = wrongBookIds().length;
+  box.className = 'result show';
+  box.innerHTML = `<div style="font-size:14px;color:var(--muted)">考试成绩</div>
+    <div class="score">${score} <span style="font-size:18px;color:var(--muted)">/ ${total}</span></div>
+    <div class="detail">${usedText}判断 ${perType.judge[0]}/${perType.judge[1]} · 单选 ${perType.single[0]}/${perType.single[1]} · 多选 ${perType.multi[0]}/${perType.multi[1]} ｜ 错题/未答 ${wrongCount} 题${addedNote}</div>
+    <div class="btns">
+      <button class="btn" id="btnWrong">${showWrongOnly ? '查看全部' : '只看错题'}</button>
+      ${totalWrongBook > 0 ? `<button class="btn" id="btnResultWrongBook">进入错题集重练（${totalWrongBook}）</button>` : ''}
+      <button class="btn primary" id="btnAgain">再考一次（重新出题）</button>
+    </div>`;
+  document.getElementById('btnWrong').onclick = () => { showWrongOnly = !showWrongOnly; render(); };
+  const goWrongBtn = document.getElementById('btnResultWrongBook');
+  if (goWrongBtn) {
+    goWrongBtn.onclick = () => {
+      quizState.activeMode = 'wrong';
+      syncWrongOrder(quizState.wrongSession.sortBy !== 'random');
+      save();
+      render();
+      window.scrollTo({ top: 0 });
+    };
+  }
+  document.getElementById('btnAgain').onclick = () => restart(true);
+}
+
+async function submitExam(isAuto) {
+  const round = currentRound();
+  if (round.submitted) return;
+  const total = visibleQids().length;
+  const done = answeredCount();
+  if (!isAuto && done < total) {
+    const ok = await showModal({
+      title: '确认交卷',
+      message: `还有 ${total - done} 题未作答，确定现在交卷吗？`,
+      confirmText: '确认交卷',
+      cancelText: '继续答题',
+      danger: true
+    });
+    if (!ok) return;
+  }
+  let addedCount = 0;
+  visibleQids().forEach(qid => {
+    if (isCorrect(qid) === false) {
+      recordWrong(qid);
+      addedCount++;
+    }
+  });
+  round.addedWrongCount = addedCount;
+  round.usedMs = round.examStart ? Date.now() - round.examStart : 0;
+  round.submitted = true;
+  showWrongOnly = false;
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (isAuto) {
+    showModal({
+      title: '考试结束',
+      message: '考试时间到，已自动交卷。',
+      confirmText: '查看成绩',
+      showCancel: false
+    });
+  }
+}
+
+async function restart(isSilent) {
+  if (!isSilent) {
+    const ok = await showModal({
+      title: '重新出题',
+      message: '将重新打乱题目与选项顺序并清空本轮作答，继续吗？',
+      confirmText: '确定重新出题',
+      cancelText: '取消'
+    });
+    if (!ok) return;
+  }
+  const mode = quizState.activeMode;
+  quizState[mode] = newRound(mode);
+  showWrongOnly = false;
+  save();
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+document.getElementById('tabPractice').onclick = () => { quizState.activeMode = 'practice'; save(); render(); };
+document.getElementById('tabExam').onclick = () => { quizState.activeMode = 'exam'; save(); render(); };
+document.getElementById('tabWrong').onclick = () => {
+  quizState.activeMode = 'wrong';
+  syncWrongOrder(quizState.wrongSession.sortBy !== 'random');
+  save();
+  render();
+};
+document.getElementById('btnGoPractice').onclick = () => { quizState.activeMode = 'practice'; save(); render(); };
+document.getElementById('btnGoExam').onclick = () => { quizState.activeMode = 'exam'; save(); render(); };
+document.getElementById('btnRestart').onclick = () => restart(false);
+document.getElementById('btnSubmit').onclick = () => submitExam(false);
+document.querySelectorAll('#examSetup [data-qc]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const round = currentRound();
+    round.qcount = +btn.dataset.qc;
+    save();
+    document.querySelectorAll('#examSetup [data-qc]').forEach(node => node.classList.toggle('on', node === btn));
+  });
+});
+document.getElementById('btnStartExam').onclick = () => {
+  const round = currentRound();
+  round.started = true;
+  round.examStart = Date.now();
+  round.examEnd = Date.now() + examMinutes(round.qcount || 100) * 60 * 1000;
+  save();
+  render();
+  tick();
+};
+
+function tick() {
+  const examRound = quizState.exam;
+  if (quizState.activeMode === 'exam' && examRound.started && !examRound.submitted && examRound.examEnd) {
+    const leftMs = Math.max(0, examRound.examEnd - Date.now());
+    const minutes = Math.floor(leftMs / 60000);
+    const seconds = Math.floor((leftMs % 60000) / 1000);
+    const timerEl = document.getElementById('timer');
+    timerEl.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
+    timerEl.classList.toggle('warn', leftMs < 5 * 60 * 1000);
+    if (leftMs <= 0) submitExam(true);
+  }
+}
+
+setInterval(tick, 1000);
+render();
+tick();
+</script>
+</body>
+</html>
